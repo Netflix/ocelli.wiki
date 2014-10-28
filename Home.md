@@ -11,6 +11,11 @@ The following is a living list of requirements and design philosophies used to d
 * Simplified retries - The retry count is left to the caller and uses the Rx retry() function
 * Custom mapping function from error response (i.e. not a socket error) to exception: Response -> Throwable
 * Policy to determine which exception is retryable : Throwble -> Boolean
+# Timeouts
+
+# Retry
+* Retry on same server
+* Retry on 'next' server
 
 ## Load Balancing Strategies To implement
 * Round robin
