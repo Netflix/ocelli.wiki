@@ -8,6 +8,9 @@ The following is a living list of requirements and design philosophies used to d
 * Configuration free or minimal configuration
 * Policy driven approach to load balancer behaviors
 * Design should allow for robust simulations 
+* Simplified retries - The retry count is left to the caller and uses the Rx retry() function
+* Custom mapping function from error response (i.e. not a socket error) to exception: Response -> Throwable
+* Policy to determine which exception is retryable : Throwble -> Boolean
 
 ## Load Balancing Strategies To implement
 * Round robin
@@ -18,4 +21,10 @@ The following is a living list of requirements and design philosophies used to d
 * Least number of pending operations
 * Highest throughput
 
-
+## Features to consider
+* Consistent hashing
+* VIP cascading
+* Pin operations to a specific server : this could be accomplished by performing all operations within the same operation callback
+* Max total connections
+* Zone stickiness (prefer hosts in same zone as traffic to them is cheaper)
+* Prime connections
