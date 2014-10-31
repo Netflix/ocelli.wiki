@@ -60,6 +60,6 @@ Observable<Client> tokenRange = ClientHasher.clientsForRange();
 tokenRange
    .concatMap(operation)
    .subscribe(handler);
-```java
+```
 
 ### Sharding
