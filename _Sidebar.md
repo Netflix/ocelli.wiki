@@ -4,3 +4,4 @@
 * [[Timeouts]]
 * [[Retries]]
 * [[Selection Policy]]
+* [[Fallback]]
