@@ -2,7 +2,7 @@
 Connection pool partitioning is a broad topic covering consistent hashing, sharding and fallback policies of connection pools with support for shared hosts.  Each of these scenarios can easily be implemented using several connection pools that are linked together for an operation using standard RxJava functions.  Note that the connection pools will likely share a single HostClientConnector so that Client may be shared.
 
 ### Fallback (ex. VIP cascading)
-The fallback use case is used where operations are to be performed on a subset of hosts but when none are available a different subset is used.  Examples of this can be preference for nodes in one rack but fallback to hosts in another rack.
+The fallback use case is used when it is desirable to try one set of hosts but switch to a completely different set if there are no hosts in the first set.  This can be used for datacenter or rack fallback scenarios where preference should be given to hosts in the same data center but fallback to another datacenter on failures.  
 
 ```java
 Observable<Client> rackA = ...;
@@ -11,8 +11,18 @@ Observable<Client> rackC = ...;
 
 rackA()                   // Prefer hosts from rack A
   .concatWith(rackB)      // Switch to rack B if rack A has no hosts
+  .single()               // Makes sure that only one host is selected or an error is thrown if no hosts are available
   .concatMap(operation)   // Perform the operation 
-  .subscribe(handler);    // Handle the response
+  .subscribe(responseHandler);    // Handle the response
+```
+
+A slightly modified use case attempts rackA on the first try but immediately fails over to rackB on any failure
+```java
+Observable.defer(rackA, rackB, rackC)
+  .single()
+  .concatMap(operation)
+  .retry(2)
+  .subscribe(responseHandler);
 ```
 
 ### Consistent Hashing
