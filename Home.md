@@ -19,6 +19,7 @@ The following is a living list of requirements and design philosophies used to d
 * Policy to determine which exception is retryable : Throwble -> Boolean
 * Retry on same server
 * Retry on 'next' server
+* Retry with backoff
 
 ## Load Balancing Strategies To implement
 * Round robin
