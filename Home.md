@@ -1,4 +1,23 @@
-Welcome to the RxLoadBalancer wiki!
+# Full documentation
+
+RxLoadBalancer is a reactive implementation of a client side load balancer with support for
+1. Streaming source of host membership
+2. Pluggable load balancing algorithms (round robin, weighted round robin)
+3. Pluggable statistics and failure detection
+4. LoadBalancer partitioning
+
+# What does it do?
+TODO
+
+# Hello world
+TODO
+
+# Binaries
+TODO
+
+# Build
+
+# Bugs and feedback
 
 The following is a living list of requirements and design philosophies used to drive the development of this project.
 
