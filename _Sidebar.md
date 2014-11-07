@@ -1,6 +1,7 @@
 * [[Getting Starting]]
 * [[Writing a client]]
 * [[Terminology]]
+* [[Partitioning]]
 * [[Timeouts]]
 * [[Retries]]
 * [[Selection Policy]]
