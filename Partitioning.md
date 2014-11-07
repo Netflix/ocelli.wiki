@@ -3,6 +3,11 @@ Partitioning allows for hosts in a load balancer to be partitioned into multiple
 Given an existing load balancer partitions can be created simply by providing a partition function.
 
 ```java
+public class Host {
+   List<String> shards;
+}
+
+```java
 PartitionedLoadBalancer<Host, Client, String> plb
   = loadBalancer.partition(host -> Observable.from(host.shards))
 plb.initialize();
