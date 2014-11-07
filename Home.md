@@ -1,10 +1,12 @@
 # Full documentation
 
 RxLoadBalancer is a reactive implementation of a client side load balancer with support for
-1. Streaming source of host membership
-2. Pluggable load balancing algorithms (round robin, weighted round robin)
-3. Pluggable statistics and failure detection
-4. LoadBalancer partitioning
+* Streaming source of host membership
+* Pluggable load balancing algorithms (round robin, weighted round robin)
+* Pluggable statistics and failure detection
+* LoadBalancer partitioning
+
+RxLoadBalancer makes use of RxJava to provide a composable load balancer implementation that through which complex selection, retry and failover policies may be implemented.  
 
 # What does it do?
 TODO
