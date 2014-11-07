@@ -6,6 +6,7 @@ Given an existing load balancer partitions can be created simply by providing a 
 public class Host {
    List<String> shards;
 }
+```
 
 ```java
 PartitionedLoadBalancer<Host, Client, String> plb
