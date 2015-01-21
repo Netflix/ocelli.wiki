@@ -1,5 +1,6 @@
 * [[Getting Starting]]
 * [[Writing a client]]
+* [[Complex Load Balancer]]
 * [[Terminology]]
 * [[Partitioning]]
 * [[Timeouts]]
