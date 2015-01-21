@@ -20,14 +20,14 @@ final BackupRequestExecutionStrategy<HttpClientHolder<ByteBuf, ByteBuf>> executi
     .build();
 ```
 
-# Limiting number of servers
+## Limiting number of servers
 
-# Selecting the best performing server
+## Selecting the best performing server
 
-# Hiccups, latency spikes and dead servers
+## Hiccups, latency spikes and dead servers
 
-# Failure detection
+## Failure detection
 
-# Circuit breakers
+## Circuit breakers
 
-# Fallbacks
+## Fallbacks
